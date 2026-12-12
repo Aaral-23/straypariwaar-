@@ -174,6 +174,8 @@
   .contact form{box-shadow:8px 8px 0 var(--brown-dark)}
   .contact-list a{font-weight:700;text-decoration:underline;text-decoration-color:var(--pink-deep);text-decoration-thickness:2px;text-underline-offset:4px}
   .contact-list a:hover{color:var(--brown-dark)}
+  .copy-btn{font:inherit;font-size:.78rem;font-weight:700;margin-left:.7rem;padding:.15rem .7rem;border-radius:999px;border:1.5px solid var(--ink);background:var(--white);color:var(--ink);cursor:pointer;transition:background .2s}
+  .copy-btn:hover{background:var(--pink)}
   .helpline{background:var(--white);border:2px solid var(--ink);border-radius:var(--radius);padding:2.2rem;box-shadow:8px 8px 0 var(--brown-dark)}
   .helpline h3{font-size:1.8rem;margin-bottom:.3rem}
   .helpline .sub{font-size:.95rem;color:#6b584b;margin-bottom:1.3rem}
@@ -389,7 +391,7 @@
       <div class="cards">
         <article class="card reveal">
           <div class="photo"><div class="fallback"><svg><use href="#dog"/></svg></div>
-            <video src="images/freedom-park.mov" poster="images/freedom-park.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Stray Pariwaar volunteers with dogs during the Freedom Park visit" onerror="this.remove()"></video></div>
+            <video src="images/freedom-park.mp4" poster="images/freedom-park.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Stray Pariwaar volunteers with dogs during the Freedom Park visit" onerror="this.remove()"></video></div>
           <div class="card-body"><h3>Visits to Freedom Park for hands-on understanding</h3></div>
         </article>
         <article class="card reveal">
@@ -449,7 +451,7 @@
         <h2>Spotted a stray in need? <em>Talk to us.</em></h2>
         <p class="lead" style="margin-top:1.2rem;color:var(--ink)">Report an injured animal, ask about adoption, or bring a workshop to your school. We usually reply within a day.</p>
         <ul class="contact-list">
-          <li><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFDF8" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><small>Email</small><a href="mailto:thisisaaral.2310@gmail.com">stray connect</a></div></li>
+          <li><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFDF8" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><small>Email</small><a href="mailto:thisisaaral.2310@gmail.com" id="mailLink">stray connect</a><button type="button" class="copy-btn" id="copyMail" aria-label="Copy email address">Copy address</button></div></li>
           <li><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFDF8" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#FFFDF8"/></svg></span><div><small>Instagram</small><a href="https://www.instagram.com/stray.pariwaar_" target="_blank" rel="noopener">@stray.pariwaar_</a></div></li>
         </ul>
       </div>
@@ -542,6 +544,23 @@
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.querySelectorAll('video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
   }
+
+  // Email: on computers, open Gmail in a new tab (plain mailto: does nothing without a mail app); phones keep mailto
+  const MAIL = 'thisisaaral.2310@gmail.com';
+  const mailLink = document.getElementById('mailLink');
+  const copyBtn = document.getElementById('copyMail');
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    mailLink.addEventListener('click', e => {
+      e.preventDefault();
+      window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + MAIL, '_blank', 'noopener');
+    });
+  }
+  copyBtn.addEventListener('click', async () => {
+    let ok = true;
+    try { await navigator.clipboard.writeText(MAIL); } catch (e) { ok = false; }
+    copyBtn.textContent = ok ? 'Copied!' : MAIL;
+    setTimeout(() => { copyBtn.textContent = 'Copy address'; }, ok ? 2000 : 5000);
+  });
 
   // Mobile menu
   const burger = document.querySelector('.burger');
