@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aaral-23.github.io/straypariwaar-/sitemap.xml
