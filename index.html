@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stray Pariwaar</title>
+<meta name="description" content="Stray Pariwaar is a student-led animal welfare initiative feeding, rescuing, vaccinating and rehoming street animals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,100,1;1,9..144,300..900,100,1&family=DM+Sans:wght@400;500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF4E6;
+    --cream-2:#F4E9D3;
+    --brown:#B89A82;
+    --brown-dark:#6E5545;
+    --ink:#3E2F26;
+    --pink:#F2C4CE;
+    --pink-deep:#E59AAB;
+    --white:#FFFDF8;
+    --radius:28px;
+    --shadow:0 18px 40px -22px rgba(110,85,69,.45);
+    --display:"Fraunces", "Georgia", serif;
+    --body:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --hand:"Caveat", "Comic Sans MS", cursive;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{font-family:var(--body);background:var(--cream);color:var(--ink);line-height:1.65;font-size:17px;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{width:min(1160px,92%);margin:0 auto}
+  h1,h2,h3{font-family:var(--display);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:700;line-height:1.08;letter-spacing:-.01em}
+  h2{font-size:clamp(2.1rem,4.5vw,3.4rem)}
+  h2 em,h1 em{font-style:italic;font-weight:500;color:var(--brown-dark)}
+  .eyebrow{font-family:var(--hand);font-size:1.6rem;color:var(--pink-deep);display:inline-block;transform:rotate(-2deg);margin-bottom:.4rem}
+  .lead{font-size:1.12rem;color:#5c4a3e;max-width:56ch}
+  section{padding:110px 0}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--body);font-weight:700;font-size:.98rem;text-decoration:none;padding:.95rem 1.6rem;border-radius:999px;border:2px solid var(--ink);cursor:pointer;transition:transform .2s ease, box-shadow .2s ease, background .2s}
+  .btn-pink{background:var(--pink);box-shadow:4px 4px 0 var(--ink)}
+  .btn-pink:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+  .btn-ghost{background:transparent}
+  .btn-ghost:hover{background:var(--cream-2)}
+
+  /* Nav */
+  header{position:sticky;top:0;z-index:50;background:rgba(251,244,230,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(110,85,69,.12)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:var(--display);font-weight:800;font-size:1.45rem;font-variation-settings:"SOFT" 100,"WONK" 1}
+  .logo span{font-style:italic;font-weight:500;color:var(--pink-deep)}
+  .logo-mark{position:relative;overflow:hidden;flex:none;width:46px;height:46px;border-radius:50%;background:var(--pink);display:grid;place-items:center;border:2px solid var(--ink)}
+  .logo-mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--white)}
+  .nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
+  .nav-links a{text-decoration:none;font-weight:500;position:relative;padding:.3rem 0}
+  .nav-links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:3px;border-radius:3px;background:var(--pink-deep);transition:width .25s}
+  .nav-links a:not(.btn):hover::after,.nav-links a.active::after{width:100%}
+  .nav-links .btn{padding:.6rem 1.25rem}
+  .burger{display:none;background:none;border:0;cursor:pointer;width:44px;height:44px;position:relative}
+  .burger span{position:absolute;left:10px;right:10px;height:2.5px;background:var(--ink);border-radius:3px;transition:.3s}
+  .burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:27px}
+  .burger.open span:nth-child(1){top:21px;transform:rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){top:21px;transform:rotate(-45deg)}
+
+  /* Hero */
+  .hero{padding:70px 0 100px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:4rem;align-items:center}
+  .hero h1{font-size:clamp(2.8rem,6.6vw,5.4rem);margin:.4rem 0 1.4rem}
+  .hero h1 .squiggle{position:relative;white-space:nowrap}
+  .hero h1 .squiggle svg{position:absolute;left:0;bottom:-.18em;width:100%;height:.35em}
+  .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+  .hero-art{position:relative;aspect-ratio:1/1.05}
+  .blob{position:absolute;inset:6% 4% 4% 8%;background:var(--pink);border-radius:58% 42% 50% 50% / 48% 56% 44% 52%;animation:morph 12s ease-in-out infinite}
+  @keyframes morph{50%{border-radius:42% 58% 46% 54% / 56% 42% 58% 44%}}
+  .photo{position:relative;overflow:hidden;background:var(--cream-2);border:3px solid var(--ink)}
+  .photo img{width:100%;height:100%;object-fit:cover;position:relative;z-index:1}
+  .photo .fallback{position:absolute;inset:0;display:grid;place-items:center}
+  .photo .fallback svg{width:62%;height:auto}
+  .hero-photo-1{position:absolute;width:62%;height:68%;top:2%;right:4%;border-radius:200px 200px 30px 30px;box-shadow:var(--shadow)}
+  .hero-photo-2{position:absolute;width:46%;height:46%;bottom:2%;left:0;border-radius:50%;box-shadow:var(--shadow)}
+  .sticker{position:absolute;z-index:3;background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:.55rem 1rem;font-weight:700;font-size:.9rem;box-shadow:3px 3px 0 var(--ink);display:flex;gap:.45rem;align-items:center}
+  .sticker.s1{bottom:22%;right:0;transform:rotate(4deg)}
+  .sticker.s2{top:6%;left:4%;transform:rotate(-6deg);background:var(--pink)}
+  .float{animation:float 5s ease-in-out infinite}
+  @keyframes float{50%{translate:0 -10px}}
+
+  /* Marquee */
+  .marquee{background:var(--brown);color:var(--white);border-block:2px solid var(--ink);overflow:hidden;padding:1rem 0}
+  .marquee-track{display:flex;gap:3rem;white-space:nowrap;width:max-content;animation:scroll 28s linear infinite;font-family:var(--display);font-style:italic;font-size:1.5rem}
+  .marquee-track span::after{content:"✦";margin-left:3rem;color:var(--pink)}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:5rem;align-items:center}
+  .about-photos{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .about-photos .photo{border-radius:var(--radius);aspect-ratio:3/4}
+  .about-photos .photo:nth-child(2){margin-top:3rem;border-radius:160px 160px var(--radius) var(--radius)}
+  .values{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+  .value{background:var(--white);border-radius:20px;padding:1.2rem 1.3rem;border:1.5px solid rgba(110,85,69,.18)}
+  .value h3{font-size:1.2rem;margin-bottom:.25rem}
+  .value p{font-size:.95rem;color:#6b584b}
+
+  /* Work */
+  .work{background:var(--cream-2)}
+  .section-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:3.5rem;flex-wrap:wrap}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .card{background:var(--white);border-radius:var(--radius);padding:1.2rem;border:2px solid var(--ink);transition:transform .25s, box-shadow .25s}
+  .card:hover{transform:translateY(-6px);box-shadow:6px 6px 0 var(--ink)}
+  .card .photo{border-radius:20px;aspect-ratio:4/3;border-width:0}
+  .card-body{padding:1.2rem .4rem .4rem}
+  .tag{display:inline-block;background:var(--pink);font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.25rem .7rem;border-radius:999px;margin-bottom:.7rem}
+  .card h3{font-size:1.3rem;line-height:1.25;margin-bottom:.2rem}
+  .card p{font-size:.96rem;color:#6b584b}
+  .mini-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:1.5rem}
+  .mini{display:flex;gap:1rem;align-items:center;background:transparent;border:2px dashed var(--brown);border-radius:22px;padding:1.3rem}
+  .mini .icon{flex:none;width:52px;height:52px;border-radius:16px;background:var(--pink);display:grid;place-items:center}
+  .mini h3{font-size:1.15rem}
+  .mini p{font-size:.92rem;color:#6b584b}
+
+  /* Volunteer */
+  .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.2rem;margin-top:2.5rem}
+  .role{display:flex;flex-direction:column;gap:.5rem;padding:1.4rem 1.5rem;border-radius:22px;background:var(--white);border:2px solid var(--ink);text-decoration:none;color:inherit;transition:transform .25s, box-shadow .25s, background .2s}
+  a.role:not(.soon):hover{transform:translateY(-5px);box-shadow:6px 6px 0 var(--ink);background:#fdeef1}
+  .role .num{font-family:var(--display);font-style:italic;font-size:1.8rem;color:var(--pink-deep);line-height:1}
+  .role h3{font-size:1.25rem}
+  .role p{font-size:.94rem;color:#6b584b;flex:1}
+  .role .go{font-weight:700;font-size:.9rem;margin-top:.4rem}
+  .role.soon{opacity:.65;cursor:default}
+  .role.soon .go{font-weight:500;font-style:italic}
+  form{background:var(--white);border:2px solid var(--ink);border-radius:var(--radius);padding:2.2rem;box-shadow:8px 8px 0 var(--pink)}
+  form h3{font-size:1.8rem;margin-bottom:1.2rem}
+  .field{margin-bottom:1rem}
+  label{display:block;font-weight:700;font-size:.88rem;margin-bottom:.35rem}
+  input,select,textarea{width:100%;font:inherit;font-size:.98rem;padding:.85rem 1rem;border-radius:14px;border:1.5px solid rgba(110,85,69,.35);background:var(--cream);color:var(--ink);transition:border .2s, box-shadow .2s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brown-dark);box-shadow:0 0 0 4px rgba(242,196,206,.6)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem}
+  .chips input{display:none}
+  .chips label{font-weight:500;padding:.45rem .9rem;border-radius:999px;border:1.5px solid var(--brown);cursor:pointer;margin:0;font-size:.9rem;transition:.2s}
+  .chips input:checked+label{background:var(--pink);border-color:var(--ink)}
+  .form-note{display:none;margin-top:1rem;padding:.9rem 1rem;border-radius:14px;background:#fdeef1;font-weight:500}
+  .form-note.show{display:block}
+
+  /* Contact */
+  .contact{background:var(--pink);border-top:2px solid var(--ink);position:relative;overflow:hidden}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+  .contact h2 em{color:var(--ink)}
+  .contact-list{list-style:none;margin-top:2rem;display:grid;gap:1rem}
+  .contact-list li{display:flex;gap:1rem;align-items:center;background:var(--cream);border:2px solid var(--ink);border-radius:18px;padding:1rem 1.2rem}
+  .contact-list .icon{width:42px;height:42px;border-radius:12px;background:var(--brown);display:grid;place-items:center;flex:none}
+  .contact-list small{display:block;font-size:.8rem;opacity:.7}
+  .contact form{box-shadow:8px 8px 0 var(--brown-dark)}
+  .contact-list a{font-weight:700;text-decoration:underline;text-decoration-color:var(--pink-deep);text-decoration-thickness:2px;text-underline-offset:4px}
+  .contact-list a:hover{color:var(--brown-dark)}
+  .helpline{background:var(--white);border:2px solid var(--ink);border-radius:var(--radius);padding:2.2rem;box-shadow:8px 8px 0 var(--brown-dark)}
+  .helpline h3{font-size:1.8rem;margin-bottom:.3rem}
+  .helpline .sub{font-size:.95rem;color:#6b584b;margin-bottom:1.3rem}
+  .acc{display:grid;gap:.7rem}
+  .acc details{border:1.5px solid rgba(110,85,69,.3);border-radius:16px;background:var(--cream);overflow:hidden;transition:background .2s, border-color .2s}
+  .acc details[open]{background:#fdeef1;border-color:var(--ink)}
+  .acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 1.1rem;font-weight:700;font-size:.98rem}
+  .acc summary::-webkit-details-marker{display:none}
+  .acc summary:focus-visible{outline:3px solid var(--pink-deep);outline-offset:-3px;border-radius:16px}
+  .acc summary::after{content:"";flex:none;width:10px;height:10px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);margin-top:-4px;transition:transform .25s, margin .25s}
+  .acc details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+  .acc .reveal-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:0 1.1rem 1rem}
+  .acc .phone{font-family:var(--display);font-size:1.4rem;font-weight:700;letter-spacing:.01em}
+  .acc .btn{padding:.5rem 1.1rem;font-size:.9rem}
+  .paw-bg{position:absolute;opacity:.12;pointer-events:none}
+
+  footer{background:var(--ink);color:var(--cream);padding:3rem 0 2rem}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
+  .foot .logo{color:var(--cream)}
+  .foot-links{display:flex;gap:1.5rem;list-style:none;flex-wrap:wrap}
+  .foot-links a{text-decoration:none;opacity:.8}
+  .foot-links a:hover{opacity:1;color:var(--pink)}
+  .copy{margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(251,244,230,.15);font-size:.88rem;opacity:.7;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease, transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* Responsive */
+  @media (max-width: 960px){
+    section{padding:80px 0}
+    .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:3rem}
+    .hero-art{max-width:520px;margin:0 auto;width:100%}
+    .cards,.mini-cards{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width: 760px){
+    .burger{display:block}
+    .nav-links{position:fixed;top:76px;left:0;right:0;flex-direction:column;gap:0;background:var(--cream);border-bottom:2px solid var(--ink);padding:1rem 4% 1.5rem;transform:translateY(-120%);transition:transform .35s ease;z-index:-1}
+    .nav-links.open{transform:none}
+    .nav-links li{width:100%}
+    .nav-links a:not(.btn){display:block;padding:.9rem 0;border-bottom:1px solid rgba(110,85,69,.15);font-size:1.1rem}
+    .nav-links .btn{margin-top:1rem;justify-content:center;width:100%}
+  }
+  @media (max-width: 600px){
+    body{font-size:16px}
+    .cards,.mini-cards,.values,.row{grid-template-columns:1fr}
+    form,.helpline{padding:1.5rem}
+    .hero{padding-top:40px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- Reusable SVG illustrations (shown behind photos, and if a photo fails to load) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="paw" viewBox="0 0 64 64">
+      <ellipse cx="32" cy="42" rx="14" ry="12" fill="currentColor"/>
+      <ellipse cx="14" cy="26" rx="6" ry="8" fill="currentColor"/>
+      <ellipse cx="26" cy="15" rx="6" ry="8" fill="currentColor"/>
+      <ellipse cx="38" cy="15" rx="6" ry="8" fill="currentColor"/>
+      <ellipse cx="50" cy="26" rx="6" ry="8" fill="currentColor"/>
+    </symbol>
+    <symbol id="dog" viewBox="0 0 200 200">
+      <ellipse cx="100" cy="178" rx="62" ry="10" fill="#6E5545" opacity=".15"/>
+      <path d="M58 170c-4-40 6-70 42-74 36 4 46 34 42 74z" fill="#C9A98E" stroke="#3E2F26" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M84 170c0-22 6-34 16-36 10 2 16 14 16 36z" fill="#FBF4E6" stroke="#3E2F26" stroke-width="3"/>
+      <path d="M52 52c-14 4-20 32-12 48 8 6 18 0 20-10z" fill="#8F6E58" stroke="#3E2F26" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M148 52c14 4 20 32 12 48-8 6-18 0-20-10z" fill="#8F6E58" stroke="#3E2F26" stroke-width="4" stroke-linejoin="round"/>
+      <ellipse cx="100" cy="78" rx="46" ry="42" fill="#C9A98E" stroke="#3E2F26" stroke-width="4"/>
+      <ellipse cx="100" cy="96" rx="24" ry="18" fill="#FBF4E6" stroke="#3E2F26" stroke-width="3"/>
+      <circle cx="82" cy="72" r="5" fill="#3E2F26"/><circle cx="118" cy="72" r="5" fill="#3E2F26"/>
+      <circle cx="84" cy="70" r="1.6" fill="#fff"/><circle cx="120" cy="70" r="1.6" fill="#fff"/>
+      <ellipse cx="100" cy="88" rx="7" ry="5" fill="#3E2F26"/>
+      <path d="M92 100q8 7 16 0" fill="none" stroke="#3E2F26" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="70" cy="90" r="6" fill="#F2C4CE"/><circle cx="130" cy="90" r="6" fill="#F2C4CE"/>
+      <path d="M74 118q26 10 52 0" fill="none" stroke="#E59AAB" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="100" cy="126" r="6" fill="#F2C4CE" stroke="#3E2F26" stroke-width="2"/>
+    </symbol>
+    <symbol id="cat" viewBox="0 0 200 200">
+      <ellipse cx="100" cy="180" rx="58" ry="9" fill="#6E5545" opacity=".15"/>
+      <path d="M148 168c30-6 34-40 14-50" fill="none" stroke="#3E2F26" stroke-width="12" stroke-linecap="round"/>
+      <path d="M148 168c30-6 34-40 14-50" fill="none" stroke="#E8D6BF" stroke-width="6" stroke-linecap="round"/>
+      <path d="M62 172c-6-36 8-64 38-66 30 2 44 30 38 66z" fill="#E8D6BF" stroke="#3E2F26" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M58 70l-4-42 32 22z" fill="#E8D6BF" stroke="#3E2F26" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M142 70l4-42-32 22z" fill="#E8D6BF" stroke="#3E2F26" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M62 60l-2-20 14 12z M138 60l2-20-14 12z" fill="#F2C4CE"/>
+      <ellipse cx="100" cy="82" rx="46" ry="38" fill="#E8D6BF" stroke="#3E2F26" stroke-width="4"/>
+      <path d="M84 50q16-6 32 0" fill="none" stroke="#B89A82" stroke-width="5" stroke-linecap="round"/>
+      <path d="M78 78q6-6 12 0" fill="none" stroke="#3E2F26" stroke-width="4" stroke-linecap="round"/>
+      <path d="M110 78q6-6 12 0" fill="none" stroke="#3E2F26" stroke-width="4" stroke-linecap="round"/>
+      <path d="M95 90l5 5 5-5z" fill="#E59AAB" stroke="#3E2F26" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M100 95q-5 7-11 3M100 95q5 7 11 3" fill="none" stroke="#3E2F26" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M52 88h18M52 96l18-3M148 88h-18M148 96l-18-3" stroke="#3E2F26" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="72" cy="94" r="6" fill="#F2C4CE"/><circle cx="128" cy="94" r="6" fill="#F2C4CE"/>
+    </symbol>
+    <symbol id="bird" viewBox="0 0 200 200">
+      <ellipse cx="100" cy="182" rx="56" ry="9" fill="#6E5545" opacity=".15"/>
+      <path d="M92 146v22M114 146v22M84 168h18M106 168h18" fill="none" stroke="#3E2F26" stroke-width="4" stroke-linecap="round"/>
+      <path d="M58 114L18 132l36-4z" fill="#8F6E58" stroke="#3E2F26" stroke-width="4" stroke-linejoin="round"/>
+      <ellipse cx="102" cy="112" rx="50" ry="40" fill="#E59AAB" stroke="#3E2F26" stroke-width="4"/>
+      <ellipse cx="100" cy="124" rx="28" ry="20" fill="#FBF4E6" stroke="#3E2F26" stroke-width="3"/>
+      <circle cx="142" cy="76" r="28" fill="#E59AAB" stroke="#3E2F26" stroke-width="4"/>
+      <path d="M166 70l26 8-26 10z" fill="#E8C27A" stroke="#3E2F26" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="148" cy="70" r="5" fill="#3E2F26"/><circle cx="150" cy="68" r="1.6" fill="#fff"/>
+      <path d="M70 108q20-34 54-8-14 34-54 8z" fill="#C9A98E" stroke="#3E2F26" stroke-width="4" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a href="#home" class="logo">
+      <span class="logo-mark"><svg width="22" height="22" style="color:#3E2F26"><use href="#paw"/></svg><img src="logo.png" alt="Stray Pariwaar logo" onerror="this.remove()"></span>
+      Stray<span>Pariwaar</span>
+    </a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#volunteer">Volunteering</a></li>
+      <li><a href="#contact" class="btn btn-pink">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <span class="eyebrow">a student-led initiative ♡</span>
+        <h1>Every stray deserves a <span class="squiggle"><em>pariwaar.</em><svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20 Q 40 4 76 18 T 148 18 T 220 18 T 296 14" fill="none" stroke="#F2C4CE" stroke-width="8" stroke-linecap="round"/></svg></span></h1>
+        <p class="lead">We're students who refused to walk past. We feed, rescue, vaccinate and rehome the dogs, cats and other street animals who share our campuses and colonies, and we teach our neighbourhoods to love them back.</p>
+        <div class="hero-ctas">
+          <a href="#volunteer" class="btn btn-pink">Join the pack
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#work" class="btn btn-ghost">See our work</a>
+        </div>
+      </div>
+      <div class="hero-art reveal">
+        <div class="blob"></div>
+        <div class="photo hero-photo-1">
+          <div class="fallback"><svg><use href="#dog"/></svg></div>
+          <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80" alt="Two happy dogs running together outdoors" onerror="this.remove()">
+        </div>
+        <div class="photo hero-photo-2">
+          <div class="fallback"><svg><use href="#cat"/></svg></div>
+          <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=700&q=80" alt="A curious cat looking at the camera" onerror="this.remove()">
+        </div>
+        <div class="sticker s1 float"><svg width="18" height="18" style="color:#E59AAB"><use href="#heart"/></svg> Every tail counts</div>
+        <div class="sticker s2"><svg width="16" height="16" style="color:#3E2F26"><use href="#paw"/></svg> Adopt, don't shop</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Feed</span><span>Rescue</span><span>Vaccinate</span><span>Sterilise</span><span>Foster</span><span>Adopt</span><span>Love</span>
+      <span>Feed</span><span>Rescue</span><span>Vaccinate</span><span>Sterilise</span><span>Foster</span><span>Adopt</span><span>Love</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-photos reveal">
+          <div class="photo">
+            <div class="fallback"><svg><use href="#dog"/></svg></div>
+            <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=600&q=80" alt="A gentle brown dog sitting on grass" onerror="this.remove()">
+          </div>
+          <div class="photo">
+            <div class="fallback"><svg><use href="#cat"/></svg></div>
+            <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=600&q=80" alt="A tabby cat resting" onerror="this.remove()">
+          </div>
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">who we are</span>
+          <h2>From certificates to <em>real impact.</em></h2>
+          <p class="lead" style="margin-top:1.2rem">Stray began as a JOSH initiative at Apple Global School, Ahmedabad, in 2024. From simply ideating for certificates to executing for impact.</p>
+          <p class="lead" style="margin-top:1rem;font-family:var(--display);font-style:italic;font-size:1.3rem;color:var(--brown-dark)">The teams change each year; the effect must remain constant.</p>
+          <p style="margin-top:1rem;color:#6b584b">"Pariwaar" means family. That's how we see every animal on our streets: not as a nuisance, but as a neighbour who needs looking after.</p>
+          <div class="values">
+            <div class="value"><h3>Compassion first</h3><p>Every animal is treated with patience, dignity and care.</p></div>
+            <div class="value"><h3>Student powered</h3><p>Run by students, for the communities we live in.</p></div>
+            <div class="value"><h3>Humane &amp; legal</h3><p>We follow Animal Birth Control and welfare guidelines.</p></div>
+            <div class="value"><h3>Community led</h3><p>We work with residents, guards and shopkeepers, not around them.</p></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="work" id="work">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">what we do</span>
+          <h2>Small acts, <em>big tails.</em></h2>
+        </div>
+        <p class="lead" style="max-width:40ch">From field visits to school workshops, here's how we look after our furry neighbours.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card reveal">
+          <div class="photo"><div class="fallback"><svg><use href="#dog"/></svg></div>
+            <img src="images/freedom-park.jpg" alt="Volunteers visiting Freedom Park" onerror="this.remove()"></div>
+          <div class="card-body"><h3>Visits to Freedom Park for hands-on understanding</h3></div>
+        </article>
+        <article class="card reveal">
+          <div class="photo"><div class="fallback"><svg><use href="#dog"/></svg></div>
+            <img src="images/reflective-collars.jpg" alt="Reflective collars on stray dogs" onerror="this.remove()"></div>
+          <div class="card-body"><h3>Reflective collars for stray dogs on highways and accident-prone zones</h3></div>
+        </article>
+        <article class="card reveal">
+          <div class="photo"><div class="fallback"><svg><use href="#bird"/></svg></div>
+            <img src="images/bird-feeder.jpg" alt="Students making DIY bird feeders" onerror="this.remove()"></div>
+          <div class="card-body"><h3>DIY bird feeder making activity</h3></div>
+        </article>
+      </div>
+
+      <div class="mini-cards">
+        <div class="mini reveal">
+          <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3E2F26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c.6-.3 1.3-.5 2-.5 2.2 0 4 1.8 4 4v2"/></svg></div>
+          <div><h3>Collaboration with students at Telav Sarvajanik Vidyalaya</h3></div>
+        </div>
+        <div class="mini reveal">
+          <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3E2F26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg></div>
+          <div><h3>Awareness Workshops for students</h3></div>
+        </div>
+        <div class="mini reveal">
+          <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3E2F26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l7 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M18 9a4 4 0 0 1 0 6"/></svg></div>
+          <div><h3>Connecting with local activists</h3></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOLUNTEER -->
+  <section id="volunteer">
+    <div class="wrap">
+      <div class="reveal" style="max-width:640px">
+        <span class="eyebrow">get involved</span>
+        <h2>Lend a hand, <em>earn a paw.</em></h2>
+        <p class="lead" style="margin-top:1.2rem">Pick the role that fits you and fill in a short Google Form. We'll take it from there.</p>
+      </div>
+      <div class="roles">
+        <a class="role reveal" data-form="feeding"><span class="num">01</span><h3>Feeding Buddy</h3><p>Join a feeding route near you and keep our street friends fed.</p><span class="go">Fill the form →</span></a>
+        <a class="role reveal" data-form="foster"><span class="num">02</span><h3>Foster Parent</h3><p>Give an animal a safe home for a while. Also for anyone who may need to give up an animal.</p><span class="go">Fill the form →</span></a>
+        <a class="role reveal" data-form="adoption"><span class="num">03</span><h3>Adoption Interest</h3><p>Open your home to a rescued animal looking for a forever family.</p><span class="go">Fill the form →</span></a>
+        <a class="role reveal" data-form="rescue"><span class="num">04</span><h3>Rescue Responder</h3><p>Be there when an animal in need has to be reached quickly.</p><span class="go">Fill the form →</span></a>
+        <a class="role reveal" data-form="donors"><span class="num">05</span><h3>Doting Donors</h3><p>Help fund food, vaccinations and care for the animals we look after.</p><span class="go">Fill the form →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <svg class="paw-bg" width="260" height="260" style="top:30px;right:-40px;color:#3E2F26;transform:rotate(20deg)"><use href="#paw"/></svg>
+    <svg class="paw-bg" width="160" height="160" style="bottom:40px;left:-30px;color:#3E2F26;transform:rotate(-25deg)"><use href="#paw"/></svg>
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <span class="eyebrow" style="color:var(--brown-dark)">say hello</span>
+        <h2>Spotted a stray in need? <em>Talk to us.</em></h2>
+        <p class="lead" style="margin-top:1.2rem;color:var(--ink)">Report an injured animal, ask about adoption, or bring a workshop to your school. We usually reply within a day.</p>
+        <ul class="contact-list">
+          <li><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFDF8" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><small>Email</small><a href="mailto:thisisaaral.2310@gmail.com">stray connect</a></div></li>
+          <li><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFDF8" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#FFFDF8"/></svg></span><div><small>Instagram</small><a href="https://www.instagram.com/stray.pariwaar_" target="_blank" rel="noopener">@stray.pariwaar_</a></div></li>
+        </ul>
+      </div>
+      <div class="helpline reveal">
+        <h3>Rescue helpline 🐾</h3>
+        <p class="sub">Numbers across Ahmedabad. Tap a name to see the number.</p>
+        <div class="acc">
+          <details>
+            <summary>Jivashray Foundation</summary>
+            <div class="reveal-row"><span class="phone">98989 88070</span><a class="btn btn-pink" href="tel:+919898988070">Call now</a></div>
+          </details>
+          <details>
+            <summary>4Leg Rescue Foundation</summary>
+            <div class="reveal-row"><span class="phone">75748 02802</span><a class="btn btn-pink" href="tel:+917574802802">Call now</a></div>
+          </details>
+          <details>
+            <summary>Khushi Namaste Foundation</summary>
+            <div class="reveal-row"><span class="phone">83204 90200</span><a class="btn btn-pink" href="tel:+918320490200">Call now</a></div>
+          </details>
+          <details>
+            <summary>Neha Gajjar Aashiyana Foundation</summary>
+            <div class="reveal-row"><span class="phone">98240 10317</span><a class="btn btn-pink" href="tel:+919824010317">Call now</a></div>
+          </details>
+          <details>
+            <summary>Arahm Animal Ambulance</summary>
+            <div class="reveal-row"><span class="phone">6262 090915</span><a class="btn btn-pink" href="tel:+916262090915">Call now</a></div>
+          </details>
+          <details>
+            <summary>Dog Burial: Freedom Park Maya</summary>
+            <div class="reveal-row"><span class="phone">98240 02111</span><a class="btn btn-pink" href="tel:+919824002111">Call now</a></div>
+          </details>
+          <details>
+            <summary>AMC: Animal dead body pick-up</summary>
+            <div class="reveal-row"><span class="phone">79253 30000</span><a class="btn btn-pink" href="tel:+917925330000">Call now</a></div>
+          </details>
+          <details>
+            <summary>AMC: Cremation</summary>
+            <div class="reveal-row"><span class="phone">155303</span><a class="btn btn-pink" href="tel:155303">Call now</a></div>
+          </details>
+          <details>
+            <summary>Toll-free emergency veterinary service</summary>
+            <div class="reveal-row"><span class="phone">1962</span><a class="btn btn-pink" href="tel:1962">Call now</a></div>
+          </details>
+          <details>
+            <summary>Animal care center helpline</summary>
+            <div class="reveal-row"><span class="phone">99091 55603</span><a class="btn btn-pink" href="tel:+919909155603">Call now</a></div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#home" class="logo"><span class="logo-mark"><svg width="22" height="22" style="color:#3E2F26"><use href="#paw"/></svg><img src="logo.png" alt="Stray Pariwaar logo" onerror="this.remove()"></span>Stray<span>Pariwaar</span></a>
+      <ul class="foot-links">
+        <li><a href="#home">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#work">Work</a></li><li><a href="#volunteer">Volunteering</a></li><li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="copy"><span>© <span id="yr"></span> Stray Pariwaar · A student-led animal welfare initiative</span><span>Made with ♡ for every wagging tail</span></div>
+  </div>
+</footer>
+
+<script>
+  // ── Google Form links ──
+  // Paste each Google Form link between the quotes. Until a link is added, that card shows "Link coming soon".
+  const FORM_LINKS = {
+    feeding:  "",
+    foster:   "",
+    adoption: "",
+    rescue:   "",
+    donors:   ""
+  };
+  document.querySelectorAll('[data-form]').forEach(el => {
+    const url = FORM_LINKS[el.dataset.form];
+    const go = el.querySelector('.go');
+    if (url) { el.href = url; el.target = '_blank'; el.rel = 'noopener'; }
+    else { el.classList.add('soon'); el.setAttribute('aria-disabled', 'true'); go.textContent = 'Link coming soon'; }
+  });
+
+  // Helpline accordion: keep one open at a time
+  const accs = document.querySelectorAll('.acc details');
+  accs.forEach(d => d.addEventListener('toggle', () => {
+    if (d.open) accs.forEach(o => { if (o !== d) o.open = false; });
+  }));
+
+  // Mobile menu
+  const burger = document.querySelector('.burger');
+  const links = document.querySelector('.nav-links');
+  burger.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open'); burger.classList.remove('open'); burger.setAttribute('aria-expanded', false);
+  }));
+
+  // Active link on scroll
+  const navAs = [...links.querySelectorAll('a:not(.btn)')];
+  const sections = navAs.map(a => document.querySelector(a.getAttribute('href')));
+  const setActive = () => {
+    const y = window.scrollY + 120;
+    let idx = 0;
+    sections.forEach((s, i) => { if (s && s.offsetTop <= y) idx = i; });
+    navAs.forEach((a, i) => a.classList.toggle('active', i === idx));
+  };
+  window.addEventListener('scroll', setActive, { passive: true });
+
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    });
+  }, { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
