@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Stray Pariwaar | Student-led animal welfare initiative in Ahmedabad</title>
-<meta name="description" content="Stray Pariwaar is a student-led animal welfare initiative from Apple Global School, Ahmedabad, working for stray animals through awareness, care and community action.">
+<meta name="description" content="Stray Pariwaar is a student-led animal welfare initiative started in 2024 at Apple Global School, Ahmedabad, under the JOSH programme. It connects people and encourages animal welfare awareness and community participation.">
 <link rel="canonical" href="https://aaral-23.github.io/straypariwaar-/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stray Pariwaar">
-<meta property="og:title" content="Stray Pariwaar | Every stray deserves a pariwaar">
-<meta property="og:description" content="Stray Pariwaar is a student-led animal welfare initiative from Apple Global School, Ahmedabad, working for stray animals through awareness, care and community action.">
+<meta property="og:title" content="Stray Pariwaar | A student-led animal welfare initiative in Ahmedabad">
+<meta property="og:description" content="Stray Pariwaar is a student-led animal welfare initiative started in 2024 at Apple Global School, Ahmedabad, under the JOSH programme. It connects people and encourages animal welfare awareness and community participation.">
 <meta property="og:url" content="https://aaral-23.github.io/straypariwaar-/">
 <meta property="og:image" content="https://aaral-23.github.io/straypariwaar-/logo.jpg">
 <meta name="twitter:card" content="summary">
@@ -21,7 +21,7 @@
   "alternateName": "Stray",
   "url": "https://aaral-23.github.io/straypariwaar-/",
   "logo": "https://aaral-23.github.io/straypariwaar-/logo.jpg",
-  "description": "Stray Pariwaar is a student-led animal welfare initiative from Apple Global School, Ahmedabad, working for stray animals through awareness, care and community action.",
+  "description": "Stray Pariwaar is a student-led animal welfare initiative started in 2024 at Apple Global School, Ahmedabad, under the JOSH programme. It connects people and encourages animal welfare awareness and community participation.",
   "areaServed": "Ahmedabad, Gujarat, India",
   "sameAs": ["https://www.instagram.com/stray.pariwaar_"]
 }
@@ -206,6 +206,52 @@
   .foot-links a:hover{opacity:1;color:var(--pink)}
   .copy{margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(251,244,230,.15);font-size:.88rem;opacity:.7;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 
+
+  /* School identity, story gallery and accessible interactions */
+  .school-mark{display:inline-flex;align-items:center;gap:.4rem;margin-left:.35rem;padding:.25rem .45rem;border:1px solid rgba(110,85,69,.22);border-radius:10px;background:rgba(255,253,248,.72)}
+  .school-mark img{width:27px;height:27px;object-fit:contain}
+  .school-mark span{font-size:.65rem;line-height:1.1;color:#6b584b;max-width:62px}
+  .story-intro{max-width:58ch;color:#6b584b;margin:.8rem 0 1.3rem;font-size:.98rem}
+  .animal-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  .animal-card{background:var(--white);border:1.5px solid rgba(110,85,69,.2);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+  .animal-card .photo{border:0;border-radius:0;aspect-ratio:4/3}
+  .animal-card .photo img{width:100%;height:100%;object-fit:cover}
+  .animal-story summary{list-style:none;cursor:pointer;padding:1rem 1.1rem;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:.7rem}
+  .animal-story summary::-webkit-details-marker{display:none}
+  .animal-story summary:after{content:'＋';font-size:1.1rem;color:var(--brown-dark);transition:transform .2s}
+  .animal-story[open] summary:after{content:'−'}
+  .animal-story summary:focus-visible,.role-toggle:focus-visible,.acc summary:focus-visible{outline:3px solid var(--pink-deep);outline-offset:3px}
+  .animal-story p{padding:0 1.1rem 1.1rem;color:#6b584b;font-size:.94rem}
+  .tap-hint{font-size:.82rem;color:#6b584b;margin-top:.6rem}
+  .year-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  .year-card{background:var(--white);border:2px solid var(--ink);border-radius:var(--radius);padding:1.5rem;min-height:210px}
+  .year-card .year{font-family:var(--display);font-size:2rem;color:var(--pink-deep);font-style:italic}
+  .year-card h3{font-size:1.35rem;margin:.25rem 0 .55rem}
+  .year-card p{color:#6b584b;font-size:.96rem}
+  .roles .role:nth-child(2){transition-delay:.06s}
+  .roles .role:nth-child(3){transition-delay:.12s}
+  .roles .role:nth-child(4){transition-delay:.18s}
+  .roles .role:nth-child(5){transition-delay:.24s}
+  .role .go{display:inline-flex;align-items:center;gap:.35rem}
+  .role .go:after{content:'↗';transition:transform .2s}
+  .role:hover .go:after{transform:translate(3px,-2px)}
+  .role-details{background:var(--cream);border-radius:14px;padding:.8rem;margin-top:.5rem;font-size:.9rem;color:#6b584b}
+  .role-details p+p{margin-top:.45rem}
+  .role-action{display:inline-block;margin-top:.6rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+  .platform-note{background:var(--cream-2);border-left:4px solid var(--pink-deep);border-radius:12px;padding:1rem 1.1rem;margin-top:1.5rem;color:#5c4a3e;font-size:.92rem}
+  .helpline.reveal.in{animation:scroll-unfold .78s cubic-bezier(.2,.75,.25,1) both;transform-origin:top center}
+  @keyframes scroll-unfold{0%{opacity:0;clip-path:inset(0 0 82% 0);transform:scaleY(.88)}65%{opacity:1;clip-path:inset(0 0 0 0);transform:scaleY(1.015)}100%{opacity:1;clip-path:inset(0);transform:scaleY(1)}}
+  .helpline-intro{background:var(--cream-2);border-radius:14px;padding:1rem;margin:1rem 0 1.2rem;font-size:.9rem;color:#5c4a3e}
+  .directory-group{font-family:var(--display);font-size:1.2rem;margin:.7rem 0 .1rem;color:var(--brown-dark)}
+  .acc .details-copy{padding:0 1.1rem 1rem;color:#6b584b;font-size:.9rem}
+  .acc .details-copy p+p{margin-top:.35rem}
+  .status-note{font-size:.78rem;color:#795e4d;background:#f4e9d3;border-radius:8px;padding:.2rem .5rem;display:inline-block;margin-top:.35rem}
+  .directory-disclaimer{font-size:.82rem;color:#6b584b;margin-top:1rem}
+  .logo-mark img{object-fit:contain}
+  @media(max-width:760px){.school-mark span{display:none}.year-grid{grid-template-columns:1fr}.animal-gallery{grid-template-columns:1fr 1fr}}
+  @media(max-width:430px){.animal-gallery{grid-template-columns:1fr}}
+  @media(prefers-reduced-motion:reduce){.roles .role{transition-delay:0!important}}
+
   /* Reveal */
   .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease, transform .8s ease}
   .reveal.in{opacity:1;transform:none}
@@ -236,6 +282,15 @@
     .reveal{opacity:1;transform:none}
   }
 </style>
+
+<!-- CONTENT MAINTENANCE NOTES
+1) Replace images/animals/*.jpg with photographs the team has permission to publish.
+2) Edit [Animal's name] and bracketed story copy only with real, checked details.
+3) Add images/apple-global-school-logo.png (small secondary school mark).
+4) Add a school-approved team email before public deployment; do not publish a student's personal email.
+5) Verify all directory entries before each new batch/year. Aashiyana and Freedom Park entries intentionally remain unverified.
+6) Volunteering cards are informational until an approved, privacy-conscious form/matching workflow is selected.
+-->
 </head>
 <body>
 
@@ -303,6 +358,8 @@
       <span class="logo-mark"><svg width="22" height="22" style="color:#3E2F26"><use href="#paw"/></svg><img src="logo.jpg" alt="Stray Pariwaar logo" onerror="this.remove()"></span>
       Stray<span>Pariwaar</span>
     </a>
+    <!-- Add the school-approved logo file at images/apple-global-school-logo.png. Keep it visually secondary. -->
+    <span class="school-mark" title="Apple Global School, Ahmedabad"><img src="images/apple-global-school-logo.png" alt="Apple Global School logo" onerror="this.parentElement.style.display='none'"><span>Apple Global<br>School</span></span>
     <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <ul class="nav-links">
       <li><a href="#home" class="active">Home</a></li>
@@ -321,7 +378,7 @@
       <div class="reveal">
         <span class="eyebrow">a student-led initiative ♡</span>
         <h1>Every stray deserves a <span class="squiggle"><em>pariwaar.</em><svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20 Q 40 4 76 18 T 148 18 T 220 18 T 296 14" fill="none" stroke="#F2C4CE" stroke-width="8" stroke-linecap="round"/></svg></span></h1>
-        <p class="lead">We're students who refused to walk past. We strive to help feeders, rescuers, vaccinate and rehome the dogs, cats and other street animals who share our campuses and colonies, and we teach our neighbourhoods to love them back.</p>
+        <p class="lead">Stray Pariwaar began in 2024 at Apple Global School, Ahmedabad, as a student-led initiative under the JOSH programme. We bring students and animal-welfare contributors together through awareness, practical activities and community connections. Each new batch carries the initiative forward.</p>
         <div class="hero-ctas">
           <a href="#volunteer" class="btn btn-pink">Join the pack
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -332,22 +389,23 @@
         <div class="blob"></div>
         <div class="photo hero-photo-1">
           <div class="fallback"><svg><use href="#dog"/></svg></div>
-          <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80" alt="Two happy dogs running together outdoors" onerror="this.remove()">
+          <img src="images/animals/featured-friends.jpg" alt="A Stray Pariwaar neighbourhood animal; replace with an original team photograph" onerror="this.remove()">
         </div>
         <div class="photo hero-photo-2">
           <div class="fallback"><svg><use href="#cat"/></svg></div>
-          <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=700&q=80" alt="A curious cat looking at the camera" onerror="this.remove()">
+          <img src="images/animals/featured-cat.jpg" alt="A neighbourhood cat photographed by the Stray Pariwaar team" onerror="this.remove()">
         </div>
         <div class="sticker s1 float"><svg width="18" height="18" style="color:#E59AAB"><use href="#heart"/></svg> Every tail counts</div>
-        <div class="sticker s2"><svg width="16" height="16" style="color:#3E2F26"><use href="#paw"/></svg> Adopt, don't shop</div>
+        <a class="sticker" style="left:16%;bottom:0;text-decoration:none" href="#animal-stories">Meet our neighbours ↓</a>
+        <div class="sticker s2"><svg width="16" height="16" style="color:#3E2F26"><use href="#paw"/></svg> Care starts nearby</div>
       </div>
     </div>
   </section>
 
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span>Feed</span><span>Rescue</span><span>Vaccinate</span><span>Sterilise</span><span>Foster</span><span>Adopt</span><span>Love</span>
-      <span>Feed</span><span>Rescue</span><span>Vaccinate</span><span>Sterilise</span><span>Foster</span><span>Adopt</span><span>Love</span>
+      <span>Awareness</span><span>Learn</span><span>Connect</span><span>Care</span><span>Community</span><span>Contribute</span><span>Share</span>
+      <span>Awareness</span><span>Learn</span><span>Connect</span><span>Care</span><span>Community</span><span>Contribute</span><span>Share</span>
     </div>
   </div>
 
@@ -355,27 +413,24 @@
   <section id="about">
     <div class="wrap">
       <div class="about-grid">
-        <div class="about-photos reveal">
-          <div class="photo">
-            <div class="fallback"><svg><use href="#dog"/></svg></div>
-            <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=600&q=80" alt="A gentle brown dog sitting on grass" onerror="this.remove()">
-          </div>
-          <div class="photo">
-            <div class="fallback"><svg><use href="#cat"/></svg></div>
-            <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=600&q=80" alt="A tabby cat resting" onerror="this.remove()">
-          </div>
+      <div class="about-grid" id="animal-stories" style="margin-top:3rem;align-items:start">
+        <div class="reveal"><span class="eyebrow">our neighbourhood friends</span><h2>Every story <em>matters.</em></h2><p class="story-intro">These spaces are reserved for photographs and stories of animals the team has personally met. Select a name to read the story.</p><p class="tap-hint">↓ Tap a name to open their story</p></div>
+        <div class="animal-gallery reveal">
+          <article class="animal-card"><div class="photo"><div class="fallback"><svg><use href="#dog"/></svg></div><img src="images/animals/animal-01.jpg" alt="Replace with a photograph of animal friend one" onerror="this.remove()"></div><details class="animal-story"><summary>[Animal's name]</summary><p>[Add a short, factual story: where the team met this animal, what you noticed, and what the experience taught you.]</p></details></article>
+          <article class="animal-card"><div class="photo"><div class="fallback"><svg><use href="#cat"/></svg></div><img src="images/animals/animal-02.jpg" alt="Replace with a photograph of animal friend two" onerror="this.remove()"></div><details class="animal-story"><summary>[Animal's name]</summary><p>[Add this animal's real story. Avoid sharing exact feeding locations or private information about caregivers.]</p></details></article>
         </div>
+      </div>
         <div class="reveal">
           <span class="eyebrow">who we are</span>
-          <h2>From certificates to <em>real impact.</em></h2>
-          <p class="lead" style="margin-top:1.2rem">Stray Pariwaar began as a JOSH initiative at Apple Global School, Ahmedabad, in 2024. We are transitioning from simply ideating for certificates to executing for impact.</p>
-          <p class="lead" style="margin-top:1rem;font-family:var(--display);font-style:italic;font-size:1.3rem;color:var(--brown-dark)">The teams may change each year; the effect must remain constant.</p>
-          <p style="margin-top:1rem;color:#6b584b">"Pariwaar" means family. That's how we see every animal on our streets: not as a nuisance, but as a neighbour who needs looking after.</p>
+          <h2>Rooted in school, <em>open to the community.</em></h2>
+          <p class="lead" style="margin-top:1.2rem">Stray Pariwaar began in 2024 at Apple Global School, Ahmedabad, under JOSH, the profile-building programme for Grade 11 students. It is a student-led initiative that welcomes awareness, learning and community participation.</p>
+          <p class="lead" style="margin-top:1rem;font-family:var(--display);font-style:italic;font-size:1.3rem;color:var(--brown-dark)">New student teams. A continuing commitment to care.</p>
+          <p style="margin-top:1rem;color:#6b584b">The initiative also creates opportunities to learn with students of Telav Sarvajanik Vidyalaya through visits, shared perspectives and exposure to social-welfare activities.</p>
           <div class="values">
-            <div class="value"><h3>Compassion first</h3><p>Every animal is treated with patience, dignity and care.</p></div>
-            <div class="value"><h3>Student powered</h3><p>Run by students, for the communities we live in.</p></div>
-            <div class="value"><h3>Humane &amp; legal</h3><p>We follow Animal Birth Control and welfare guidelines.</p></div>
-            <div class="value"><h3>Community led</h3><p>We work with residents, guards and shopkeepers, not around them.</p></div>
+            <div class="value"><h3>Awareness</h3><p>Sharing accessible information about the needs of community animals.</p></div>
+            <div class="value"><h3>Student powered</h3><p>Grade 11 student teams carry the initiative forward through JOSH.</p></div>
+            <div class="value"><h3>Learning by doing</h3><p>Activities and visits help students explore animal welfare beyond the classroom.</p></div>
+            <div class="value"><h3>Community connections</h3><p>Making it easier for people across Ahmedabad to discover and support existing efforts.</p></div>
           </div>
         </div>
       </div>
@@ -388,62 +443,41 @@
     <div class="wrap">
       <div class="section-head reveal">
         <div>
-          <span class="eyebrow">what we do</span>
-          <h2>Small acts, <em>big tails.</em></h2>
+          <span class="eyebrow">our journey</span>
+          <h2>Small acts, <em>shared learning.</em></h2>
         </div>
-        <p class="lead" style="max-width:40ch">From field visits to school workshops, here's how we look after our furry neighbours.</p>
+        <p class="lead" style="max-width:40ch">A transparent snapshot of the focus areas across our student batches.</p>
       </div>
-
-      <div class="cards">
-        <article class="card reveal">
-          <div class="photo"><div class="fallback"><svg><use href="#dog"/></svg></div>
-            <video src="images/freedom-park.mov" poster="images/freedom-park.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Stray Pariwaar volunteers with dogs during the Freedom Park visit" onerror="this.remove()"></video></div>
-          <div class="card-body"><h3>Visits to Freedom Park for hands-on understanding</h3></div>
-        </article>
-        <article class="card reveal">
-          <div class="photo"><div class="fallback"><svg><use href="#dog"/></svg></div>
-            <img src="images/reflective-collars.jpg" alt="Reflective collars on stray dogs" onerror="this.remove()"></div>
-          <div class="card-body"><h3>Reflective collars for stray dogs on highways and accident-prone zones</h3></div>
-        </article>
-        <article class="card reveal">
-          <div class="photo"><div class="fallback"><svg><use href="#bird"/></svg></div>
-            <img src="images/bird-feeder.jpg" alt="Students making DIY bird feeders" onerror="this.remove()"></div>
-          <div class="card-body"><h3>DIY bird feeder making activity</h3></div>
-        </article>
+      <div class="year-grid">
+        <article class="year-card reveal"><span class="year">2024</span><h3>Getting hands-on</h3><p>Our first year included DIY bird-feeder making and reflective-collar drives for stray dogs in the surrounding area.</p></article>
+        <article class="year-card reveal"><span class="year">2025</span><h3>Digital awareness</h3><p>The team placed greater emphasis on spreading animal-welfare awareness through digital communication.</p></article>
+        <article class="year-card reveal"><span class="year">2026</span><h3>Awareness &amp; activity</h3><p>The team continued awareness-focused work and held a DIY bird-feeder-making activity.</p></article>
       </div>
-
       <div class="mini-cards">
-        <div class="mini reveal">
-          <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3E2F26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c.6-.3 1.3-.5 2-.5 2.2 0 4 1.8 4 4v2"/></svg></div>
-          <div><h3>Collaboration with students at Telav Sarvajanik Vidyalaya</h3></div>
-        </div>
-        <div class="mini reveal">
-          <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3E2F26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg></div>
-          <div><h3>Awareness Workshops for students</h3></div>
-        </div>
-        <div class="mini reveal">
-          <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3E2F26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l7 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M18 9a4 4 0 0 1 0 6"/></svg></div>
-          <div><h3>Connecting with local activists</h3></div>
-        </div>
+        <div class="mini reveal"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3E2F26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c.6-.3 1.3-.5 2-.5 2.2 0 4 1.8 4 4v2"/></svg></div><div><h3>Learning with Telav students</h3><p>Visits with Grade 9 students for field exposure and shared perspectives.</p></div></div>
+        <div class="mini reveal"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3E2F26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg></div><div><h3>Awareness initiatives</h3><p>Digital and in-person communication about animal welfare.</p></div></div>
+        <div class="mini reveal"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3E2F26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M5 7l3 3M19 7l-3 3M4 14h16M7 14v5h10v-5"/><path d="M9 19v2m6-2v2"/></svg></div><div><h3>Practical activities</h3><p>DIY bird-feeder making and reflective-collar drives in the early years.</p></div></div>
       </div>
+
     </div>
   </section>
 
   <!-- VOLUNTEER -->
   <section id="volunteer">
     <div class="wrap">
-      <div class="reveal" style="max-width:640px">
+      <div class="reveal" style="max-width:720px">
         <span class="eyebrow">get involved</span>
-        <h2>Lend a hand, <em>earn a paw.</em></h2>
-        <p class="lead" style="margin-top:1.2rem">Pick the role that fits you and fill in a short Google Form. We'll take it from there.</p>
+        <h2>Small connections, <em>meaningful help.</em></h2>
+        <p class="lead" style="margin-top:1.2rem">Choose the kind of connection you are looking for. Stray Pariwaar aims to introduce people and share useful information; we do not run rescue, foster, adoption or donation operations ourselves.</p>
       </div>
       <div class="roles">
-        <a class="role reveal" data-form="feeding"><span class="num">01</span><h3>Feeding Buddy</h3><p>Join a feeding route near you and keep our street friends fed.</p><span class="go">Fill the form →</span></a>
-        <a class="role reveal" data-form="foster"><span class="num">02</span><h3>Foster Parent</h3><p>Give an animal a safe home for a while. Also for anyone who may need to give up an animal.</p><span class="go">Fill the form →</span></a>
-        <a class="role reveal" data-form="adoption"><span class="num">03</span><h3>Adoption Interest</h3><p>Open your home to a rescued animal looking for a forever family.</p><span class="go">Fill the form →</span></a>
-        <a class="role reveal" data-form="rescue"><span class="num">04</span><h3>Rescue Responder</h3><p>Be there when an animal in need has to be reached quickly.</p><span class="go">Fill the form →</span></a>
-        <a class="role reveal" data-form="donors"><span class="num">05</span><h3>Doting Donors</h3><p>Help fund food, vaccinations and care for the animals we look after.</p><span class="go">Fill the form →</span></a>
+        <article class="role reveal" style="--i:0"><span class="num">01</span><h3>Feeding Buddies</h3><p>Already feeding community animals, or hoping to start? Connect with someone who has on-ground experience and can share practical guidance, local knowledge and responsible feeding tips.</p><details class="role-details"><summary>What can this connection help with?</summary><p>Finding an experienced volunteer to learn from; sharing suitable public feeding points; coordinating water bowls; exchanging safe, hygienic feeding practices; and finding neighbours who want to help together.</p></details><span class="go">Explore this connection</span></article>
+        <article class="role reveal" style="--i:1"><span class="num">02</span><h3>Foster Parent</h3><p>Need temporary care for an animal, or able to offer a temporary home? Connect with people on either side of a fostering request and discuss whether the arrangement is suitable.</p><details class="role-details"><summary>How it works</summary><p>People offering an animal for foster care and people interested in fostering can share basic details and connect directly. Both parties must independently discuss care, costs, safety and suitability.</p></details><span class="go">Explore this connection</span></article>
+        <article class="role reveal" style="--i:2"><span class="num">03</span><h3>Adoption Interest</h3><p>Trying to find a responsible home for an animal, or interested in adopting? This space helps people on both sides discover one another and begin a conversation.</p><details class="role-details"><summary>How it works</summary><p>Share the animal's known background and needs, or your interest and ability to provide care. People connect directly and are responsible for careful screening and follow-through.</p></details><span class="go">Explore this connection</span></article>
+        <article class="role reveal" style="--i:3"><span class="num">04</span><h3>Rescue Responders</h3><p>Already helping animals as an individual, volunteer group or organisation? Share your work, service area and verified public contact details so more people can discover existing help.</p><details class="role-details"><summary>What to share</summary><p>Your focus areas, animal types supported, service boundaries, operating hours, whether pick-up is offered, and the best public contact channel. Listings should be verified before publication.</p></details><span class="go">Explore this connection</span></article>
+        <article class="role reveal" style="--i:4"><span class="num">05</span><h3>Small Contributions, Big Care</h3><p>Every contribution matters, including small amounts. Choose a feeder, volunteer or rescuer whose work you want to support, and contact them directly about their current needs.</p><details class="role-details"><summary>Our transparency promise</summary><p>Contributors choose whom to support and make any donation directly to that person or organisation. You can ask the recipient for an update or receipt. Stray Pariwaar does not collect, hold or redistribute funds.</p></details><span class="go">Explore this connection</span></article>
       </div>
+      <div class="platform-note reveal"><strong>How connections will be arranged:</strong> We are currently reviewing the safest and most practical way to collect interest and introduce people. No third-party form or automated matching system is active yet. Any future system will require consent before contact details are shared, and a supervising adult/team moderator will review listings. <br><br><strong>Important:</strong> Stray Pariwaar is a student-led connector, not an emergency response service. For an animal in immediate danger, contact a verified rescue or veterinary service directly.</div>
     </div>
   </section>
 
@@ -455,57 +489,32 @@
       <div class="reveal">
         <span class="eyebrow" style="color:var(--brown-dark)">say hello</span>
         <h2>Spotted a stray in need? <em>Talk to us.</em></h2>
-        <p class="lead" style="margin-top:1.2rem;color:var(--ink)">Report an injured animal, ask about adoption, or bring a workshop to your school. We usually reply within a day.</p>
+        <p class="lead" style="margin-top:1.2rem;color:var(--ink)">Have a question, want to collaborate, or wish to suggest a verified animal-welfare resource? Contact the team through the school-approved channel below or Instagram. For emergencies, use the directory rather than waiting for a website reply.</p>
         <ul class="contact-list">
-          <li><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFDF8" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><small>Email</small><a href="mailto:thisisaaral.2310@gmail.com" id="mailLink">stray connect</a><span class="mail-help">Prefer another email app? <button type="button" class="copy-btn" id="copyMail" aria-label="Copy email address"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span id="copyLabel">Copy address</span></button><span id="mailShown" role="status"></span></span></div></li>
+          <li><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFDF8" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><small>Team email</small><strong>School-approved contact address to be added</strong><span class="mail-help">Before publishing, replace this note with an email account monitored by the school/team and approved for public use.</span></div></li>
           <li><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFDF8" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#FFFDF8"/></svg></span><div><small>Instagram</small><a href="https://www.instagram.com/stray.pariwaar_" target="_blank" rel="noopener">@stray.pariwaar_</a></div></li>
         </ul>
       </div>
       <div class="helpline reveal">
-        <h3>Rescue helpline 🐾</h3>
-        <p class="sub">Numbers across Ahmedabad. Tap a name to see the number.</p>
+        <h3>Ahmedabad animal-help directory 🐾</h3>
+        <p class="sub">A starting point for finding local support. Always call first to confirm availability, service area and pick-up.</p>
+        <div class="helpline-intro"><strong>Before you call</strong><p>Share the animal's exact location or nearest landmark, species, visible concern and a callback number. Do not approach an injured or frightened animal if it may be unsafe. This directory is informational; Stray Pariwaar does not dispatch these services.</p></div>
         <div class="acc">
-          <details>
-            <summary>Jivashray Foundation</summary>
-            <div class="reveal-row"><span class="phone">98989 88070</span><a class="btn btn-pink" href="tel:+919898988070">Call now</a></div>
-          </details>
-          <details>
-            <summary>4Leg Rescue Foundation</summary>
-            <div class="reveal-row"><span class="phone">75748 02802</span><a class="btn btn-pink" href="tel:+917574802802">Call now</a></div>
-          </details>
-          <details>
-            <summary>Khushi Namaste Foundation</summary>
-            <div class="reveal-row"><span class="phone">83204 90200</span><a class="btn btn-pink" href="tel:+918320490200">Call now</a></div>
-          </details>
-          <details>
-            <summary>Neha Gajjar Aashiyana Foundation</summary>
-            <div class="reveal-row"><span class="phone">98240 10317</span><a class="btn btn-pink" href="tel:+919824010317">Call now</a></div>
-          </details>
-          <details>
-            <summary>Arahm Animal Ambulance</summary>
-            <div class="reveal-row"><span class="phone">6262 090915</span><a class="btn btn-pink" href="tel:+916262090915">Call now</a></div>
-          </details>
-          <details>
-            <summary>Dog Burial: Freedom Park Maya</summary>
-            <div class="reveal-row"><span class="phone">98240 02111</span><a class="btn btn-pink" href="tel:+919824002111">Call now</a></div>
-          </details>
-          <details>
-            <summary>AMC: Animal dead body pick-up</summary>
-            <div class="reveal-row"><span class="phone">79253 30000</span><a class="btn btn-pink" href="tel:+917925330000">Call now</a></div>
-          </details>
-          <details>
-            <summary>AMC: Cremation</summary>
-            <div class="reveal-row"><span class="phone">155303</span><a class="btn btn-pink" href="tel:155303">Call now</a></div>
-          </details>
-          <details>
-            <summary>Toll-free emergency veterinary service</summary>
-            <div class="reveal-row"><span class="phone">1962</span><a class="btn btn-pink" href="tel:1962">Call now</a></div>
-          </details>
-          <details>
-            <summary>Animal care center helpline</summary>
-            <div class="reveal-row"><span class="phone">99091 55603</span><a class="btn btn-pink" href="tel:+919909155603">Call now</a></div>
-          </details>
+          <p class="directory-group">Rescue and animal-welfare organisations</p>
+          <details><summary>Kalyan Jivashray Foundation</summary><div class="reveal-row"><span class="phone">98989 88070</span><a class="btn btn-pink" href="tel:+919898988070">Call</a></div><div class="details-copy"><p><strong>Area/location:</strong> Paldi, Ahmedabad (5–13, 120 Circular Road, Nina Society/Shakti Society listing).</p><p><strong>Focus:</strong> Animal hospital / veterinary care listing. Confirm the exact case they accept.</p><p><strong>Pick-up:</strong> Not verified; ask before relying on it.</p><span class="status-note">Contact/location from public directory; reconfirm</span></div></details>
+          <details><summary>4Leg Rescue Foundation</summary><div class="reveal-row"><span class="phone">7574 802 802<br>7574 902 902</span><a class="btn btn-pink" href="tel:+917574802802">Call</a></div><div class="details-copy"><p><strong>Area/location:</strong> Vaikunth Dham, Plot 104, opposite Torrent Power substation, S.P. Ring Road, Kamod village, Vatva, Ahmedabad 382405. Website describes coverage in Ahmedabad and surrounding areas.</p><p><strong>Focus:</strong> Rescue of injured/ill animals and birds, including large animals; hospital admission and further treatment.</p><p><strong>Website:</strong> <a href="https://4legrescue.com/contact-us/" target="_blank" rel="noopener">4legrescue.com</a></p><p><strong>Pick-up:</strong> Rescue team/ambulance support is advertised. Confirm availability for the specific location and animal.</p><span class="status-note">Official website; check call availability</span></div></details>
+          <details><summary>Namaste Foundation (Swarg)</summary><div class="reveal-row"><span class="phone">91062 70731</span><a class="btn btn-pink" href="tel:+919106270731">Call</a></div><div class="details-copy"><p><strong>Area/location:</strong> Plot 333/334, Shahvadi, near Nandan Chiripal Industry, Piplaj Road, Ahmedabad.</p><p><strong>Focus:</strong> Dogs, cats, cows/cattle, horses, birds, goats and other animals; rescue, treatment and shelter.</p><p><strong>Website:</strong> <a href="https://www.namastefoundation.in/" target="_blank" rel="noopener">namastefoundation.in</a></p><p><strong>Pick-up:</strong> Rescue assistance is described on its website; confirm service availability and coverage before waiting.</p><span class="status-note">Official website</span></div></details>
+          <details><summary>Aashiyana Animal Foundation</summary><div class="reveal-row"><span class="phone">Number not confirmed</span></div><div class="details-copy"><p><strong>Area/location:</strong> Not confirmed for an Ahmedabad organisation under this exact name.</p><p><strong>Focus:</strong> Needs confirmation. A similarly named Aashiyana for Animals is associated online with RRSAINDIA near Anand, Gujarat, not an established Ahmedabad listing.</p><p><strong>Pick-up:</strong> Not confirmed for the Ahmedabad organisation.</p><span class="status-note">Do not publish as an Ahmedabad helpline until identity is confirmed</span></div></details>
+          <details><summary>Arham Animal Ambulance / Arham Always Care</summary><div class="reveal-row"><span class="phone">6262 0909 15<br>6262 0909 14</span><a class="btn btn-pink" href="https://alwayscare.org/ambulances/ahmedabad" target="_blank" rel="noopener">Area list</a></div><div class="details-copy"><p><strong>Area/location:</strong> Satellite team: Satellite, Bopal, Jivrajpark, Sela, South Bopal, Vastrapur, Vejalpur, Ramdevnagar, Bodakdev, Thaltej, Ghuma and Ambli. Maninagar team: Maninagar, Khokhra, Vastral, Bapunagar, Nikol, Narol, Naroda, Odhav, Vatva and Danilimda.</p><p><strong>Focus:</strong> Free ambulance and rescue assistance for injured street/community animals, with on-site first aid/treatment.</p><p><strong>Website:</strong> <a href="https://alwayscare.org/ambulances/ahmedabad" target="_blank" rel="noopener">Ahmedabad area-wise ambulance directory</a></p><p><strong>Pick-up:</strong> Yes, ambulance response is listed for covered areas; call the relevant team between 10 AM and 7 PM and confirm.</p><span class="status-note">Published area-wise directory; coverage can change</span></div></details>
+          <details><summary>Freedom Park — shelter / burial enquiry</summary><div class="reveal-row"><span class="phone">Contact number not verified</span></div><div class="details-copy"><p><strong>Area/location:</strong> Freedom Park is referenced in the supplied website content, but a reliable public contact and exact service address for a dog-burial service were not confirmed.</p><p><strong>Focus:</strong> The Freedom Park result located in research describes a shelter for specially-abled dogs, not a verified public dog-burial service.</p><p><strong>Pick-up:</strong> Not confirmed.</p><span class="status-note">Please confirm with the school/team before listing a phone number or burial service</span></div></details>
+          <p class="directory-group">Municipal and emergency services</p>
+          <details><summary>AMC — dead animal collection</summary><div class="reveal-row"><span class="phone">78198 62859</span><a class="btn btn-pink" href="tel:+917819862859">Call</a></div><div class="details-copy"><p><strong>Area/location:</strong> Ahmedabad city; collected carcasses are transported to Gyaspur by the Solid Waste Management Department's Pail Depo office.</p><p><strong>Focus:</strong> Collection and transport of deceased animal carcasses.</p><p><strong>Source:</strong> <a href="https://ahmedabadcity.gov.in/Images/_SWM%20Dept_SWM%20BREIF%20NOTE%20IN%20ENGLISH.pdf" target="_blank" rel="noopener">AMC Solid Waste Management brief note</a></p><p><strong>Pick-up:</strong> Yes. AMC's published SWM note states service hours of 7 AM–11 PM, all 365 days.</p><span class="status-note">AMC SWM published document; confirm current number</span></div></details>
+          <details><summary>AMC — dog cremation / CNCD facility</summary><div class="reveal-row"><span class="phone">155303</span><a class="btn btn-pink" href="tel:155303">Call AMC</a></div><div class="details-copy"><p><strong>Area/location:</strong> CNCD Animal Birth Control Centre, Behrampura, Ahmedabad.</p><p><strong>Focus:</strong> CNG-based cremation facility for dogs. The public procedure asks pet owners to contact AMC and provide registration details; ask AMC about eligibility for an individual case.</p><p><strong>Pick-up:</strong> A dedicated vehicle is reported for eligible pet-dog service; confirm eligibility and collection when calling.</p><span class="status-note">Facility reported opened in 2026; confirm procedure with AMC</span></div></details>
+          <details><summary>Gujarat Karuna Animal Ambulance</summary><div class="reveal-row"><span class="phone">1962</span><a class="btn btn-pink" href="tel:1962">Call</a></div><div class="details-copy"><p><strong>Area/location:</strong> Gujarat service, including Ahmedabad; nearest ambulance is dispatched through the helpline.</p><p><strong>Focus:</strong> Emergency veterinary assistance for injured or sick animals and birds.</p><p><strong>Pick-up:</strong> Ambulance dispatch / on-site emergency treatment, subject to case and coverage. Published operating hours: 8 AM–8 PM, 365 days.</p><span class="status-note">Government service; confirm availability when calling</span></div></details>
+          <p class="directory-group">Animal care and veterinary support</p>
+          <details><summary>Animal Care Charitable Trust</summary><div class="reveal-row"><span class="phone">97270 53682</span><a class="btn btn-pink" href="tel:+919727053682">Call</a></div><div class="details-copy"><p><strong>Area/location:</strong> 186, opposite People's Co-operative Bank, near Ramesh Corporation, Paldi, Ahmedabad.</p><p><strong>Focus:</strong> Injured and sick stray animals and birds; the organisation describes free on-site medical and surgical treatment.</p><p><strong>Website:</strong> <a href="https://www.animalcares.org/contact-us/" target="_blank" rel="noopener">animalcares.org</a></p><p><strong>Pick-up:</strong> Not confirmed; ask whether they can attend the location or require transport.</p><span class="status-note">Official organisation website</span></div></details>
         </div>
+        <p class="directory-disclaimer">Directory checked on 30 December 2026. Numbers, coverage, hours and pick-up availability can change. Please verify directly before publishing or relying on any listing. If a number does not connect, contact another service or a nearby veterinary professional.</p>
       </div>
     </div>
   </section>
@@ -519,90 +528,58 @@
         <li><a href="#home">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#work">Work</a></li><li><a href="#volunteer">Volunteering</a></li><li><a href="#contact">Contact</a></li>
       </ul>
     </div>
-    <div class="copy"><span>© <span id="yr"></span> Stray Pariwaar · A student-led animal welfare initiative</span><span>Made with ♡ for every wagging tail</span></div>
+    <div class="copy"><span>© <span id="yr"></span> Stray Pariwaar · A student-led initiative at Apple Global School, Ahmedabad</span><span>Made with ♡ for every wagging tail</span></div>
   </div>
 </footer>
 
 <script>
-  // ── Google Form links ──
-  // Paste each Google Form link between the quotes. Until a link is added, that card shows "Link coming soon".
-  const FORM_LINKS = {
-    feeding:  "",
-    foster:   "",
-    adoption: "",
-    rescue:   "",
-    donors:   ""
-  };
-  document.querySelectorAll('[data-form]').forEach(el => {
-    const url = FORM_LINKS[el.dataset.form];
-    const go = el.querySelector('.go');
-    if (url) { el.href = url; el.target = '_blank'; el.rel = 'noopener'; }
-    else { el.classList.add('soon'); el.setAttribute('aria-disabled', 'true'); go.textContent = 'Link coming soon'; }
-  });
-
-  // Helpline accordion: keep one open at a time
-  const accs = document.querySelectorAll('.acc details');
-  accs.forEach(d => d.addEventListener('toggle', () => {
-    if (d.open) accs.forEach(o => { if (o !== d) o.open = false; });
+  // One directory accordion item open at a time.
+  const accItems = document.querySelectorAll('.acc details');
+  accItems.forEach(item => item.addEventListener('toggle', () => {
+    if (item.open) accItems.forEach(other => { if (other !== item) other.open = false; });
   }));
 
-  // Respect reduced-motion: don't autoplay videos, show controls instead
+  // Respect reduced-motion preferences.
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+    document.querySelectorAll('video').forEach(video => { video.removeAttribute('autoplay'); video.pause(); video.controls = true; });
   }
 
-  // Email: on computers, open Gmail in a new tab (plain mailto: does nothing without a mail app); phones keep mailto
-  const MAIL = 'thisisaaral.2310@gmail.com';
-  const mailLink = document.getElementById('mailLink');
-  const copyBtn = document.getElementById('copyMail');
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    mailLink.addEventListener('click', e => {
-      e.preventDefault();
-      window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + MAIL, '_blank', 'noopener');
-    });
-  }
-   const copyLabel = document.getElementById('copyLabel');
-  const mailShown = document.getElementById('mailShown');
-  copyBtn.addEventListener('click', async () => {
-    let ok = true;
-    try { await navigator.clipboard.writeText(MAIL); } catch (e) { ok = false; }
-    copyLabel.textContent = ok ? 'Copied ✓' : 'Copy this';
-    mailShown.textContent = MAIL;
-    setTimeout(() => { copyLabel.textContent = 'Copy address'; mailShown.textContent = ''; }, 5000);
-  });
-
-  // Mobile menu
+  // Mobile navigation.
   const burger = document.querySelector('.burger');
   const links = document.querySelector('.nav-links');
   burger.addEventListener('click', () => {
     const open = links.classList.toggle('open');
     burger.classList.toggle('open', open);
-    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   });
-  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    links.classList.remove('open'); burger.classList.remove('open'); burger.setAttribute('aria-expanded', false);
+  links.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    links.classList.remove('open'); burger.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', 'Open menu');
   }));
 
-  // Active link on scroll
-  const navAs = [...links.querySelectorAll('a:not(.btn)')];
-  const sections = navAs.map(a => document.querySelector(a.getAttribute('href')));
+  // Active navigation link on scroll.
+  const navLinks = [...links.querySelectorAll('a:not(.btn)')];
+  const pageSections = navLinks.map(link => document.querySelector(link.getAttribute('href')));
   const setActive = () => {
-    const y = window.scrollY + 120;
-    let idx = 0;
-    sections.forEach((s, i) => { if (s && s.offsetTop <= y) idx = i; });
-    navAs.forEach((a, i) => a.classList.toggle('active', i === idx));
+    const y = window.scrollY + 120; let index = 0;
+    pageSections.forEach((section, i) => { if (section && section.offsetTop <= y) index = i; });
+    navLinks.forEach((link, i) => link.classList.toggle('active', i === index));
   };
   window.addEventListener('scroll', setActive, { passive: true });
 
-  // Scroll reveal
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      e.target.classList.add('in');
-      io.unobserve(e.target);
-    });
-  }, { threshold: .15 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  // Scroll reveal with a graceful fallback if IntersectionObserver is unavailable.
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in'); observer.unobserve(entry.target);
+      });
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+  } else {
+    document.querySelectorAll('.reveal').forEach(element => element.classList.add('in'));
+  }
 
   document.getElementById('yr').textContent = new Date().getFullYear();
 </script>
