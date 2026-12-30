@@ -212,8 +212,10 @@
   .school-mark img{width:27px;height:27px;object-fit:contain}
   .school-mark span{font-size:.65rem;line-height:1.1;color:#6b584b;max-width:62px}
   .story-intro{max-width:58ch;color:#6b584b;margin:.8rem 0 1.3rem;font-size:.98rem}
-  .animal-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
-  .animal-card{background:var(--white);border:1.5px solid rgba(110,85,69,.2);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+  .animal-gallery{position:relative;display:block;min-height:455px;margin:.5rem 0 0}
+  .animal-card{position:absolute;width:57%;background:var(--white);border:1.5px solid rgba(110,85,69,.2);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+  .animal-card:nth-child(1){left:2%;top:2%;z-index:2;transform:rotate(-3deg)}
+  .animal-card:nth-child(2){right:2%;bottom:1%;z-index:1;transform:rotate(2.5deg)}
   .animal-card .photo{border:0;border-radius:0;aspect-ratio:4/3}
   .animal-card .photo img{width:100%;height:100%;object-fit:cover}
   .animal-story summary{list-style:none;cursor:pointer;padding:1rem 1.1rem;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:.7rem}
@@ -235,12 +237,33 @@
   .role .go{display:inline-flex;align-items:center;gap:.35rem}
   .role .go:after{content:'↗';transition:transform .2s}
   .role:hover .go:after{transform:translate(3px,-2px)}
-  .role-details{background:var(--cream);border-radius:14px;padding:.8rem;margin-top:.5rem;font-size:.9rem;color:#6b584b}
+  .role-details{background:var(--cream);border-radius:14px;padding:.65rem .8rem;margin-top:.35rem;font-size:.9rem;color:#6b584b}
+  .role-details summary{cursor:pointer;font-weight:700;font-size:.88rem;list-style:none}
+  .role-details summary::-webkit-details-marker{display:none}
+  .role-details summary:after{content:'＋';float:right;color:var(--brown-dark)}
+  .role-details[open] summary:after{content:'−'}
+  .role-details p{margin-top:.45rem}
+  .roles .role.reveal{opacity:0;transform:translateY(34px) scale(.985);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.75,.25,1),box-shadow .25s}
+  .roles .role.reveal.in{opacity:1;transform:none}
+  .roles .role:nth-child(2){transition-delay:.10s}
+  .roles .role:nth-child(3){transition-delay:.20s}
+  .roles .role:nth-child(4){transition-delay:.30s}
+  .roles .role:nth-child(5){transition-delay:.40s}
+  .platform-note{background:var(--cream-2);border-left:4px solid var(--pink-deep);border-radius:12px;padding:.85rem 1rem;margin-top:1.3rem;color:#5c4a3e;font-size:.9rem}
   .role-details p+p{margin-top:.45rem}
   .role-action{display:inline-block;margin-top:.6rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
   .platform-note{background:var(--cream-2);border-left:4px solid var(--pink-deep);border-radius:12px;padding:1rem 1.1rem;margin-top:1.5rem;color:#5c4a3e;font-size:.92rem}
   .helpline.reveal.in{animation:scroll-unfold .78s cubic-bezier(.2,.75,.25,1) both;transform-origin:top center}
   @keyframes scroll-unfold{0%{opacity:0;clip-path:inset(0 0 82% 0);transform:scaleY(.88)}65%{opacity:1;clip-path:inset(0 0 0 0);transform:scaleY(1.015)}100%{opacity:1;clip-path:inset(0);transform:scaleY(1)}}
+
+  .helpline-dropdown>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:var(--display);font-size:1.8rem;font-weight:700;padding:.1rem 0 .8rem}
+  .helpline-dropdown>summary::-webkit-details-marker{display:none}
+  .helpline-dropdown>summary:after{content:'＋';font-family:var(--body);font-size:1.3rem;color:var(--brown-dark);transition:transform .25s}
+  .helpline-dropdown[open]>summary:after{content:'−'}
+  .dropdown-hint{font-family:var(--body);font-size:.78rem;font-weight:500;color:#6b584b}
+  .helpline-content{overflow:hidden;padding-top:.25rem}
+  .helpline-dropdown[open] .helpline-content{animation:scroll-unfold .72s cubic-bezier(.2,.75,.25,1) both;transform-origin:top}
+  .helpline-dropdown>summary:focus-visible{outline:3px solid var(--pink-deep);outline-offset:4px;border-radius:8px}
   .helpline-intro{background:var(--cream-2);border-radius:14px;padding:1rem;margin:1rem 0 1.2rem;font-size:.9rem;color:#5c4a3e}
   .directory-group{font-family:var(--display);font-size:1.2rem;margin:.7rem 0 .1rem;color:var(--brown-dark)}
   .acc .details-copy{padding:0 1.1rem 1rem;color:#6b584b;font-size:.9rem}
@@ -248,8 +271,8 @@
   .status-note{font-size:.78rem;color:#795e4d;background:#f4e9d3;border-radius:8px;padding:.2rem .5rem;display:inline-block;margin-top:.35rem}
   .directory-disclaimer{font-size:.82rem;color:#6b584b;margin-top:1rem}
   .logo-mark img{object-fit:contain}
-  @media(max-width:760px){.school-mark span{display:none}.year-grid{grid-template-columns:1fr}.animal-gallery{grid-template-columns:1fr 1fr}}
-  @media(max-width:430px){.animal-gallery{grid-template-columns:1fr}}
+  @media(max-width:760px){.school-mark span{display:none}.year-grid{grid-template-columns:1fr}.animal-gallery{min-height:390px}.animal-card{width:60%}}
+  @media(max-width:430px){.animal-gallery{min-height:350px}.animal-card{width:64%}}
   @media(prefers-reduced-motion:reduce){.roles .role{transition-delay:0!important}}
 
   /* Reveal */
@@ -286,7 +309,7 @@
 <!-- CONTENT MAINTENANCE NOTES
 1) Replace images/animals/*.jpg with photographs the team has permission to publish.
 2) Edit [Animal's name] and bracketed story copy only with real, checked details.
-3) Add images/apple-global-school-logo.png (small secondary school mark).
+3) The school logo is expected at images/ags-logo.jpg; keep the filename/path in sync with the image uploaded to GitHub.
 4) Add a school-approved team email before public deployment; do not publish a student's personal email.
 5) Verify all directory entries before each new batch/year. Aashiyana and Freedom Park entries intentionally remain unverified.
 6) Volunteering cards are informational until an approved, privacy-conscious form/matching workflow is selected.
@@ -443,22 +466,44 @@
     <div class="wrap">
       <div class="section-head reveal">
         <div>
-          <span class="eyebrow">our journey</span>
-          <h2>Small acts, <em>shared learning.</em></h2>
+          <span class="eyebrow">what we do</span>
+          <h2>Small acts, <em>big tails.</em></h2>
         </div>
-        <p class="lead" style="max-width:40ch">A transparent snapshot of the focus areas across our student batches.</p>
-      </div>
-      <div class="year-grid">
-        <article class="year-card reveal"><span class="year">2024</span><h3>Getting hands-on</h3><p>Our first year included DIY bird-feeder making and reflective-collar drives for stray dogs in the surrounding area.</p></article>
-        <article class="year-card reveal"><span class="year">2025</span><h3>Digital awareness</h3><p>The team placed greater emphasis on spreading animal-welfare awareness through digital communication.</p></article>
-        <article class="year-card reveal"><span class="year">2026</span><h3>Awareness &amp; activity</h3><p>The team continued awareness-focused work and held a DIY bird-feeder-making activity.</p></article>
-      </div>
-      <div class="mini-cards">
-        <div class="mini reveal"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3E2F26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c.6-.3 1.3-.5 2-.5 2.2 0 4 1.8 4 4v2"/></svg></div><div><h3>Learning with Telav students</h3><p>Visits with Grade 9 students for field exposure and shared perspectives.</p></div></div>
-        <div class="mini reveal"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3E2F26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg></div><div><h3>Awareness initiatives</h3><p>Digital and in-person communication about animal welfare.</p></div></div>
-        <div class="mini reveal"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3E2F26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M5 7l3 3M19 7l-3 3M4 14h16M7 14v5h10v-5"/><path d="M9 19v2m6-2v2"/></svg></div><div><h3>Practical activities</h3><p>DIY bird-feeder making and reflective-collar drives in the early years.</p></div></div>
+        <p class="lead" style="max-width:40ch">From field visits to school workshops, here's how we look after our furry neighbours.</p>
       </div>
 
+      <div class="cards">
+        <article class="card reveal">
+          <div class="photo"><div class="fallback"><svg><use href="#dog"/></svg></div>
+            <video src="images/freedom-park.mov" poster="images/freedom-park.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Stray Pariwaar volunteers with dogs during the Freedom Park visit" onerror="this.remove()"></video></div>
+          <div class="card-body"><h3>Visits to Freedom Park for hands-on understanding</h3></div>
+        </article>
+        <article class="card reveal">
+          <div class="photo"><div class="fallback"><svg><use href="#dog"/></svg></div>
+            <img src="images/reflective-collars.jpg" alt="Reflective collars on stray dogs" onerror="this.remove()"></div>
+          <div class="card-body"><h3>Reflective collars for stray dogs on highways and accident-prone zones</h3></div>
+        </article>
+        <article class="card reveal">
+          <div class="photo"><div class="fallback"><svg><use href="#bird"/></svg></div>
+            <img src="images/bird-feeder.jpg" alt="Students making DIY bird feeders" onerror="this.remove()"></div>
+          <div class="card-body"><h3>DIY bird feeder making activity</h3></div>
+        </article>
+      </div>
+
+      <div class="mini-cards">
+        <div class="mini reveal">
+          <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3E2F26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c.6-.3 1.3-.5 2-.5 2.2 0 4 1.8 4 4v2"/></svg></div>
+          <div><h3>Collaboration with students at Telav Sarvajanik Vidyalaya</h3></div>
+        </div>
+        <div class="mini reveal">
+          <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3E2F26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg></div>
+          <div><h3>Awareness Workshops for students</h3></div>
+        </div>
+        <div class="mini reveal">
+          <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3E2F26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l7 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M18 9a4 4 0 0 1 0 6"/></svg></div>
+          <div><h3>Connecting with local activists</h3></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -468,16 +513,16 @@
       <div class="reveal" style="max-width:720px">
         <span class="eyebrow">get involved</span>
         <h2>Small connections, <em>meaningful help.</em></h2>
-        <p class="lead" style="margin-top:1.2rem">Choose the kind of connection you are looking for. Stray Pariwaar aims to introduce people and share useful information; we do not run rescue, foster, adoption or donation operations ourselves.</p>
+        <p class="lead" style="margin-top:1.2rem">Find a simple way to support animals and the people who care for them. Tap a card to learn a little more.</p>
       </div>
       <div class="roles">
-        <article class="role reveal" style="--i:0"><span class="num">01</span><h3>Feeding Buddies</h3><p>Already feeding community animals, or hoping to start? Connect with someone who has on-ground experience and can share practical guidance, local knowledge and responsible feeding tips.</p><details class="role-details"><summary>What can this connection help with?</summary><p>Finding an experienced volunteer to learn from; sharing suitable public feeding points; coordinating water bowls; exchanging safe, hygienic feeding practices; and finding neighbours who want to help together.</p></details><span class="go">Explore this connection</span></article>
-        <article class="role reveal" style="--i:1"><span class="num">02</span><h3>Foster Parent</h3><p>Need temporary care for an animal, or able to offer a temporary home? Connect with people on either side of a fostering request and discuss whether the arrangement is suitable.</p><details class="role-details"><summary>How it works</summary><p>People offering an animal for foster care and people interested in fostering can share basic details and connect directly. Both parties must independently discuss care, costs, safety and suitability.</p></details><span class="go">Explore this connection</span></article>
-        <article class="role reveal" style="--i:2"><span class="num">03</span><h3>Adoption Interest</h3><p>Trying to find a responsible home for an animal, or interested in adopting? This space helps people on both sides discover one another and begin a conversation.</p><details class="role-details"><summary>How it works</summary><p>Share the animal's known background and needs, or your interest and ability to provide care. People connect directly and are responsible for careful screening and follow-through.</p></details><span class="go">Explore this connection</span></article>
-        <article class="role reveal" style="--i:3"><span class="num">04</span><h3>Rescue Responders</h3><p>Already helping animals as an individual, volunteer group or organisation? Share your work, service area and verified public contact details so more people can discover existing help.</p><details class="role-details"><summary>What to share</summary><p>Your focus areas, animal types supported, service boundaries, operating hours, whether pick-up is offered, and the best public contact channel. Listings should be verified before publication.</p></details><span class="go">Explore this connection</span></article>
-        <article class="role reveal" style="--i:4"><span class="num">05</span><h3>Small Contributions, Big Care</h3><p>Every contribution matters, including small amounts. Choose a feeder, volunteer or rescuer whose work you want to support, and contact them directly about their current needs.</p><details class="role-details"><summary>Our transparency promise</summary><p>Contributors choose whom to support and make any donation directly to that person or organisation. You can ask the recipient for an update or receipt. Stray Pariwaar does not collect, hold or redistribute funds.</p></details><span class="go">Explore this connection</span></article>
+        <article class="role reveal" style="--i:0"><span class="num">01</span><h3>Feeding Buddies</h3><p>Connect experienced feeders with people who want to start helping.</p><details class="role-details"><summary>What this can include</summary><p>Practical guidance, responsible feeding habits and coordinating water bowls or shared help.</p></details></article>
+        <article class="role reveal" style="--i:1"><span class="num">02</span><h3>Foster Parent</h3><p>Connect someone looking for temporary care with someone able to offer it.</p><details class="role-details"><summary>What this can include</summary><p>A first introduction so both sides can discuss the animal's needs, care arrangements and suitability.</p></details></article>
+        <article class="role reveal" style="--i:2"><span class="num">03</span><h3>Adoption Interest</h3><p>Help an animal in need of a home connect with a potential adopter.</p><details class="role-details"><summary>What this can include</summary><p>Sharing the animal's known background and helping both sides begin a careful conversation.</p></details></article>
+        <article class="role reveal" style="--i:3"><span class="num">04</span><h3>Rescue Responders</h3><p>Help people discover local rescuers, volunteer groups and animal-welfare organisations.</p><details class="role-details"><summary>What this can include</summary><p>Sharing verified public details, service areas, timings and the kinds of cases they support.</p></details></article>
+        <article class="role reveal" style="--i:4"><span class="num">05</span><h3>Small Contributions, Big Care</h3><p>Support a feeder, volunteer or rescuer directly, in an amount that feels manageable.</p><details class="role-details"><summary>How contributions work</summary><p>Contributors choose the recipient and donate directly. Stray Pariwaar does not collect or redistribute funds.</p></details></article>
       </div>
-      <div class="platform-note reveal"><strong>How connections will be arranged:</strong> We are currently reviewing the safest and most practical way to collect interest and introduce people. No third-party form or automated matching system is active yet. Any future system will require consent before contact details are shared, and a supervising adult/team moderator will review listings. <br><br><strong>Important:</strong> Stray Pariwaar is a student-led connector, not an emergency response service. For an animal in immediate danger, contact a verified rescue or veterinary service directly.</div>
+      <p class="platform-note">These are planned community connections, not active sign-up services yet. We will add a simple, privacy-conscious way to connect people after the process is finalised.</p>
     </div>
   </section>
 
@@ -491,13 +536,16 @@
         <h2>Spotted a stray in need? <em>Talk to us.</em></h2>
         <p class="lead" style="margin-top:1.2rem;color:var(--ink)">Have a question, want to collaborate, or wish to suggest a verified animal-welfare resource? Contact the team through the school-approved channel below or Instagram. For emergencies, use the directory rather than waiting for a website reply.</p>
         <ul class="contact-list">
-          <li><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFDF8" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><small>Team email</small><strong>School-approved contact address to be added</strong><span class="mail-help">Before publishing, replace this note with an email account monitored by the school/team and approved for public use.</span></div></li>
+          <li><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFDF8" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><small>Email</small><a href="mailto:thisisaaral.2310@gmail.com" id="mailLink">stray connect</a><span class="mail-help">Prefer another email app? <button type="button" class="copy-btn" id="copyMail" aria-label="Copy email address"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span id="copyLabel">Copy address</span></button><span id="mailShown" role="status"></span></span></div></li>
           <li><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFDF8" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#FFFDF8"/></svg></span><div><small>Instagram</small><a href="https://www.instagram.com/stray.pariwaar_" target="_blank" rel="noopener">@stray.pariwaar_</a></div></li>
         </ul>
       </div>
       <div class="helpline reveal">
-        <h3>Ahmedabad animal-help directory 🐾</h3>
-        <p class="sub">A starting point for finding local support. Always call first to confirm availability, service area and pick-up.</p>
+        <details class="helpline-dropdown" id="helplineDropdown">
+          <summary><span>Rescue helpline 🐾</span><span class="dropdown-hint">Tap to open the Ahmedabad directory</span></summary>
+          <div class="helpline-content">
+            <h3>Ahmedabad animal-help directory</h3>
+            <p class="sub">A starting point for finding local support. Always call first to confirm availability, service area and pick-up.</p>
         <div class="helpline-intro"><strong>Before you call</strong><p>Share the animal's exact location or nearest landmark, species, visible concern and a callback number. Do not approach an injured or frightened animal if it may be unsafe. This directory is informational; Stray Pariwaar does not dispatch these services.</p></div>
         <div class="acc">
           <p class="directory-group">Rescue and animal-welfare organisations</p>
@@ -514,7 +562,9 @@
           <p class="directory-group">Animal care and veterinary support</p>
           <details><summary>Animal Care Charitable Trust</summary><div class="reveal-row"><span class="phone">97270 53682</span><a class="btn btn-pink" href="tel:+919727053682">Call</a></div><div class="details-copy"><p><strong>Area/location:</strong> 186, opposite People's Co-operative Bank, near Ramesh Corporation, Paldi, Ahmedabad.</p><p><strong>Focus:</strong> Injured and sick stray animals and birds; the organisation describes free on-site medical and surgical treatment.</p><p><strong>Website:</strong> <a href="https://www.animalcares.org/contact-us/" target="_blank" rel="noopener">animalcares.org</a></p><p><strong>Pick-up:</strong> Not confirmed; ask whether they can attend the location or require transport.</p><span class="status-note">Official organisation website</span></div></details>
         </div>
-        <p class="directory-disclaimer">Directory checked on 30 December 2026. Numbers, coverage, hours and pick-up availability can change. Please verify directly before publishing or relying on any listing. If a number does not connect, contact another service or a nearby veterinary professional.</p>
+            <p class="directory-disclaimer">Directory checked on 30 December 2026. Numbers, coverage, hours and pick-up availability can change. Please verify directly before publishing or relying on any listing. If a number does not connect, contact another service or a nearby veterinary professional.</p>
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -539,10 +589,45 @@
     if (item.open) accItems.forEach(other => { if (other !== item) other.open = false; });
   }));
 
+  // Open the rescue directory the first time the Contact section enters view.
+  const helplineDropdown = document.getElementById('helplineDropdown');
+  const contactSection = document.getElementById('contact');
+  if (helplineDropdown && contactSection && 'IntersectionObserver' in window) {
+    let openedOnContact = false;
+    const contactObserver = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting) && !openedOnContact) {
+        helplineDropdown.open = true;
+        openedOnContact = true;
+        contactObserver.disconnect();
+      }
+    }, { threshold: 0.18 });
+    contactObserver.observe(contactSection);
+  }
+
   // Respect reduced-motion preferences.
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.querySelectorAll('video').forEach(video => { video.removeAttribute('autoplay'); video.pause(); video.controls = true; });
   }
+
+  // Email: on computers, open Gmail in a new tab (plain mailto: does nothing without a mail app); phones keep mailto
+  const MAIL = 'thisisaaral.2310@gmail.com';
+  const mailLink = document.getElementById('mailLink');
+  const copyBtn = document.getElementById('copyMail');
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    mailLink.addEventListener('click', e => {
+      e.preventDefault();
+      window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + MAIL, '_blank', 'noopener');
+    });
+  }
+   const copyLabel = document.getElementById('copyLabel');
+  const mailShown = document.getElementById('mailShown');
+  copyBtn.addEventListener('click', async () => {
+    let ok = true;
+    try { await navigator.clipboard.writeText(MAIL); } catch (e) { ok = false; }
+    copyLabel.textContent = ok ? 'Copied ✓' : 'Copy this';
+    mailShown.textContent = MAIL;
+    setTimeout(() => { copyLabel.textContent = 'Copy address'; mailShown.textContent = ''; }, 5000);
+  });
 
   // Mobile navigation.
   const burger = document.querySelector('.burger');
